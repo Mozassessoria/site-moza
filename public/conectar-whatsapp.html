@@ -61,10 +61,14 @@
 var META_APP_ID = "1360157512863656";
 var META_CONFIG_ID = "1113863627693354";
 var FUNCAO = "https://qdzuwnqejtjbtcysteip.supabase.co/functions/v1/pre-atendimento?ligar";
+/* ?moza=<convite>: o número da própria Moza, ligado ao Hub Moza (função whatsapp-moza), não a uma loja da PP */
+var FUNCAO_MOZA = "https://qjmsiamngpyxjrqdoiwz.supabase.co/functions/v1/whatsapp-moza";
 
 var botao = document.getElementById("conectar");
 var caixa = document.getElementById("estado");
-var convite = new URLSearchParams(location.search).get("convite");
+var params = new URLSearchParams(location.search);
+var daMoza = !!params.get("moza");
+var convite = params.get("moza") || params.get("convite");
 var sessao = {};  /* o que o cadastro devolve por mensagem: conta e número do WhatsApp */
 var codigo = null;
 
@@ -74,6 +78,16 @@ function mostrar(tipo, html) {
   caixa.innerHTML = html;
 }
 
+if (daMoza) {
+  document.title = "Conectar o WhatsApp da Moza | Moza";
+  document.querySelector("h1").textContent = "Conectar o WhatsApp da Moza";
+  document.getElementById("saudacao").textContent = "Este link liga o 94877‑9809 à API do WhatsApp, para o hub mandar a mensagem das vagas aos candidatos aprovados.";
+  document.querySelector(".apoio").textContent = "O número continua no WhatsApp Business do celular, com as conversas e os contatos. As respostas dos candidatos chegam nele.";
+  var passos = document.querySelectorAll("ol li");
+  passos[0].textContent = "Tenha em mãos o celular com o WhatsApp Business do 94877‑9809, atualizado.";
+  passos[1].textContent = "Toque no botão abaixo e entre com o Facebook de quem administra a Moza Assessoria na Meta.";
+  passos[3].textContent = "No celular, abra o aviso que o WhatsApp Business mostrar e leia o QR code.";
+}
 if (!convite) {
   mostrar("erro", "<p>Este link está incompleto. Peça à Moza o link de conexão da sua loja.</p>");
 } else if ((META_APP_ID + META_CONFIG_ID).indexOf("DEFINIR") >= 0) {
@@ -94,15 +108,19 @@ window.addEventListener("message", function (ev) {
 });
 
 function enviar() {
-  if (!codigo || !sessao.waba_id) return;  /* espera as duas metades: o código do login e a conta do cadastro */
+  /* espera as duas metades: o código do login e a conta do cadastro (para a Moza, só a conta: o token já está no hub) */
+  if ((!daMoza && !codigo) || !sessao.waba_id) return;
   mostrar("", "<p>Conectando o número. Isso leva alguns segundos.</p>");
-  fetch(FUNCAO, {
+  fetch(daMoza ? FUNCAO_MOZA : FUNCAO, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ convite: convite, code: codigo, waba_id: sessao.waba_id, phone_number_id: sessao.phone_number_id })
   }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
     .then(function (res) {
-      if (res.ok && res.j.ok) {
+      if (daMoza && res.ok && res.j.ok) {
+        mostrar("ok", "<p><strong>Número conectado.</strong> O " + res.j.numero + " já está ligado ao hub e a mensagem da vaga foi para a análise da Meta. Os envios saem pela tela de candidatos assim que ela aprovar.</p>");
+        botao.textContent = "Conectado";
+      } else if (res.ok && res.j.ok) {
         mostrar("ok", "<p><strong>Número conectado.</strong> " + (res.j.numero ? "O " + res.j.numero + " já está ligado à Moza. " : "") +
           "O atendimento automático começa quando a Moza terminar os testes com o time. Pode fechar esta página.</p>");
         botao.textContent = "Conectado";
