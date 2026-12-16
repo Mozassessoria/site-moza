@@ -61,7 +61,7 @@ a{color:inherit}
 /* --------------------------------------------------------------------------
    Tipografia
    -------------------------------------------------------------------------- */
-.etiqueta{margin:0;font-family:var(--f-display);font-weight:400;font-size:11.5px;
+.etiqueta{margin:0;font-family:var(--f-display);font-weight:400;font-size:12.5px;
   letter-spacing:.26em;text-transform:uppercase;color:var(--mudo);
   display:inline-flex;align-items:center;gap:14px}
 /* O fio depois do rótulo. Detalhe de página impressa: ancora a etiqueta na

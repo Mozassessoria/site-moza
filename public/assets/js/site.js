@@ -113,10 +113,10 @@
         .replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '').slice(0, 24);
     });
     var abrir = function (i, gravar) {
-      abas.forEach(function (a, n) { a.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
+      abas.forEach(function (a, n) { a.setAttribute('aria-selected', n === i ? 'true' : 'false'); a.tabIndex = n === i ? 0 : -1; });
       grupos.forEach(function (g, n) {
-        if (n === i) g.setAttribute('data-vivo', '');
-        else g.removeAttribute('data-vivo');
+        if (n === i) { g.setAttribute('data-vivo', ''); g.hidden = false; }
+        else { g.removeAttribute('data-vivo'); g.hidden = true; }
       });
       if (gravar && history.replaceState) {
         history.replaceState(null, '', '#acervo=' + chaves[i]);
@@ -124,10 +124,8 @@
     };
     /* Chegou por link com aba escolhida? Abre nela. */
     var pedida = (location.hash.match(/^#acervo=(.+)$/) || [])[1];
-    if (pedida) {
-      var alvo = chaves.indexOf(decodeURIComponent(pedida));
-      if (alvo >= 0) abrir(alvo, false);
-    }
+    var alvo = pedida ? chaves.indexOf(decodeURIComponent(pedida)) : -1;
+    abrir(alvo >= 0 ? alvo : 0, false);
     abas.forEach(function (a, i) {
       a.addEventListener('click', function () { abrir(i, true); });
       // Seta navega entre abas, como manda o padrão de tablist
@@ -419,22 +417,65 @@
     var botao = f.querySelector('.filme__som');
     if (!v) return;
 
-    /* Quem pediu menos movimento fica com o cartaz parado. */
-    if (!calmo) {
-      new IntersectionObserver(function (e, obs) {
-        if (!e[0].isIntersecting) return;
+    var tela = f.querySelector('.filme__tela');
+    var aviso = document.createElement('p');
+    aviso.className = 'filme__aviso'; aviso.setAttribute('role', 'status');
+    f.appendChild(aviso);
+
+    /* Pausa do laço (WCAG 2.2.2). Quem pausou não volta a ver o laço sozinho. */
+    var pausado = calmo;
+    var pausa = document.createElement('button');
+    pausa.type = 'button'; pausa.className = 'filme__pausa';
+    var marcar = function () {
+      pausa.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+      pausa.textContent = pausado ? 'Tocar' : 'Pausar';
+      pausa.setAttribute('aria-label', (pausado ? 'Tocar' : 'Pausar') + ' o filme sem som');
+    };
+    marcar();
+    if (tela) tela.appendChild(pausa);
+    pausa.addEventListener('click', function () {
+      pausado = !pausado; marcar();
+      if (pausado) v.pause();
+      else { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+
+    /* Toca só na tela; fora dela, para (inclusive o filme com som). */
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) {
+        if (pausado || f.hasAttribute('data-tocando')) return;
         v.preload = 'auto';
         var p = v.play();
         if (p && p.catch) p.catch(function () {});   // navegador que recusa autoplay fica no cartaz
-        obs.disconnect();
-      }, { rootMargin: '200px' }).observe(f);
-    }
+      } else if (!v.paused) {
+        v.pause();
+      }
+    }, { rootMargin: '200px' }).observe(f);
 
     if (!botao) return;
+    var laco = v.innerHTML, rotulo = botao.textContent;
+    v.addEventListener('ended', function () {
+      if (!f.hasAttribute('data-tocando')) return;
+      f.removeAttribute('data-tocando');
+      v.controls = false; v.muted = true; v.loop = true;
+      v.removeAttribute('src'); v.innerHTML = laco; v.load();
+      botao.disabled = false; botao.textContent = rotulo; botao.hidden = false;
+      if (!pausado) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
     botao.addEventListener('click', function () {
       var cheio = f.getAttribute('data-cheio');
-      if (!cheio) return;
-      f.setAttribute('data-tocando', '');
+      if (!cheio || botao.disabled) return;
+      botao.disabled = true; botao.textContent = 'Carregando o filme';
+      aviso.textContent = '';
+      f.setAttribute('aria-busy', 'true');
+      v.addEventListener('playing', function () {
+        f.removeAttribute('aria-busy');
+        f.setAttribute('data-tocando', '');
+      }, { once: true });
+      v.addEventListener('error', function () {
+        f.removeAttribute('aria-busy'); f.removeAttribute('data-tocando');
+        botao.disabled = false; botao.textContent = 'Tentar de novo';
+        aviso.textContent = 'O filme não carregou. Confira a conexão e toque de novo.';
+      }, { once: true });
       v.pause();
       v.innerHTML = '';
       v.src = cheio;
@@ -443,7 +484,50 @@
       v.controls = true;
       v.currentTime = 0;
       var p = v.play();
-      if (p && p.catch) p.catch(function () { v.controls = true; });
+      if (p && p.catch) p.catch(function () { v.controls = true; f.setAttribute('data-tocando', ''); f.removeAttribute('aria-busy'); });
     });
   });
+})();
+
+/* ==========================================================================
+   Menu do celular e barra fixa (revisão de UX de 16/12/2026)
+   ========================================================================== */
+(function () {
+  'use strict';
+  var botao = document.querySelector('[data-menu]');
+  var menu = document.getElementById('menu-celular');
+  var topo = document.getElementById('topo');
+  var aviso = document.getElementById('aviso');
+  if (botao && menu) {
+    var abrir = function (sim, devolver) {
+      botao.setAttribute('aria-expanded', sim ? 'true' : 'false');
+      botao.querySelector('.topo__menuTxt').textContent = sim ? 'Fechar' : 'Menu';
+      menu.hidden = !sim;
+      topo.classList.toggle('topo--menu', sim);
+      if (aviso) aviso.textContent = sim ? 'Menu aberto' : '';
+      if (sim) { var a = menu.querySelector('a'); if (a) a.focus(); }
+      else if (devolver) botao.focus();
+    };
+    botao.addEventListener('click', function () { abrir(menu.hidden); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) abrir(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) abrir(false, true);
+    });
+    window.matchMedia('(min-width:900px)').addEventListener('change', function (m) { if (m.matches) abrir(false); });
+  }
+
+  /* A barra fixa aparece depois do hero e some quando a chamada final ou o
+     rodapé já mostram o botão. */
+  var fixo = document.querySelector('[data-fixo]');
+  var hero = document.querySelector('[data-hero]');
+  var fim = document.querySelector('.chamada');
+  if (fixo && 'IntersectionObserver' in window) {
+    var vistos = new Set();
+    var pintar = function () { fixo.classList.toggle('some', vistos.size > 0); };
+    var olho = new IntersectionObserver(function (itens) {
+      itens.forEach(function (e) { if (e.isIntersecting) vistos.add(e.target); else vistos.delete(e.target); });
+      pintar();
+    });
+    [hero, fim, document.querySelector('.rodape')].forEach(function (el) { if (el) olho.observe(el); });
+  }
 })();

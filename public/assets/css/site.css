@@ -16,14 +16,11 @@
 .topo__marca svg{width:82px;height:auto}
 .topo__nav{display:none;gap:var(--s4);margin-inline:auto}
 .topo__nav a{font-family:var(--f-display);font-size:14px;letter-spacing:.02em;
-  color:var(--mudo);text-decoration:none;padding:8px 0;transition:color var(--medio)}
+  color:var(--mudo);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;transition:color var(--medio)}
 .topo__nav a:hover,.topo__nav a[aria-current="true"]{color:var(--claro)}
 .topo__cta{display:none;margin-left:auto;padding:11px 22px;font-size:13.5px}
-.topo__zap{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
-  width:44px;height:44px;border:1px solid var(--fio-2);border-radius:999px;color:var(--ciano)}
-.topo__zap svg{width:19px;height:19px}
 @media (min-width:900px){
-  .topo__nav{display:flex}.topo__cta{display:inline-flex}.topo__zap{display:none}
+  .topo__nav{display:flex}.topo__cta{display:inline-flex}.topo__menu,.menu{display:none!important}
 }
 
 /* --------------------------------------------------------------------------
@@ -76,8 +73,8 @@
 @media (max-width:520px){.hero__botoes{width:100%}.hero__botoes .btn{flex:1 1 100%;justify-content:center}}
 
 .hero__deixa{position:absolute;left:50%;bottom:clamp(20px,4vh,34px);transform:translateX(-50%);
-  margin:0;font-family:var(--f-display);font-size:11px;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--mudo);opacity:.5;pointer-events:none}
+  margin:0;font-family:var(--f-display);font-size:12px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mudo);pointer-events:none}
 @media (max-height:700px){.hero__deixa{display:none}}
 
 /* --------------------------------------------------------------------------
@@ -105,7 +102,7 @@
 .etapas{display:grid;gap:clamp(var(--s4),6vw,var(--s6));margin-top:clamp(var(--s4),5vw,var(--s5))}
 .etapa{display:grid;gap:var(--s3);max-width:760px;margin-inline:auto;text-align:center;
   justify-items:center}
-.etapa__papel{margin:0;font-family:var(--f-display);font-size:11.5px;letter-spacing:.24em;
+.etapa__papel{margin:0;font-family:var(--f-display);font-size:12.5px;letter-spacing:.24em;
   text-transform:uppercase;color:var(--ciano)}
 .etapa__nome{margin:0;font-family:var(--f-display);font-weight:300;
   font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.05;letter-spacing:-.028em;color:var(--claro)}
@@ -132,7 +129,7 @@
 }
 .placar div{display:grid;gap:10px;padding-block:var(--s4);
   border-bottom:1px solid var(--fio)}
-.placar dt{font-family:var(--f-display);font-size:11.5px;letter-spacing:.26em;
+.placar dt{font-family:var(--f-display);font-size:12.5px;letter-spacing:.26em;
   text-transform:uppercase;color:var(--mudo)}
 .placar dd{margin:0}
 .placar dd small{display:block;margin-top:12px;font-size:14.5px;color:var(--mudo);
@@ -159,7 +156,7 @@
   max-width:880px;margin-inline:auto}
 @media (min-width:760px){.caso{grid-template-columns:1fr 1fr;gap:var(--s5)}}
 .caso__bloco{display:grid;gap:10px;align-content:start}
-.caso__rot{margin:0;font-family:var(--f-display);font-size:11.5px;letter-spacing:.22em;
+.caso__rot{margin:0;font-family:var(--f-display);font-size:12.5px;letter-spacing:.22em;
   text-transform:uppercase;color:var(--ciano)}
 .caso__bloco h3{margin:0;font-family:var(--f-display);font-weight:300;font-size:1.35rem;
   line-height:1.16;letter-spacing:-.018em;color:var(--claro)}
@@ -178,7 +175,7 @@
 @media (min-width:640px){
   .socio{grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:var(--s5)}
 }
-.socio__papel{margin:0;font-family:var(--f-display);font-size:11.5px;
+.socio__papel{margin:0;font-family:var(--f-display);font-size:12.5px;
   letter-spacing:.26em;text-transform:uppercase;color:var(--mudo)}
 .socio__ficha{margin:0;display:grid;gap:10px}
 .socio__nome{margin:0;font-family:var(--f-display);font-weight:300;
@@ -217,7 +214,7 @@
 .rodape{border-top:1px solid var(--fio);padding-block:clamp(var(--s5),8vw,var(--s6))}
 .rodape__grade{display:grid;gap:var(--s4)}
 .rodape__grade>*{min-width:0}
-@media (min-width:760px){.rodape__grade{grid-template-columns:1.2fr 1fr;gap:var(--s5)}}
+@media (min-width:760px){.rodape__grade{grid-template-columns:1.2fr 1fr 1fr;gap:var(--s5)}}
 .rodape__marca svg{width:104px;height:auto}
 .rodape__contatos{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .rodape__contatos a{display:inline-flex;align-items:center;min-height:44px;color:var(--mudo);
@@ -361,7 +358,7 @@
 .trilha{display:flex;flex-wrap:wrap;justify-content:center;gap:10px var(--s3);
   margin-top:clamp(var(--s4),5vw,var(--s5));padding-top:var(--s3);
   border-top:1px solid var(--fio)}
-.trilha span{font-family:var(--f-display);font-size:11.5px;letter-spacing:.22em;
+.trilha span{font-family:var(--f-display);font-size:12.5px;letter-spacing:.22em;
   text-transform:uppercase;color:var(--mudo);transition:color var(--medio)}
 .trilha span[data-aceso]{color:var(--ciano)}
 
@@ -454,7 +451,11 @@ html[data-tom="claro"] .topo--rolado{
 html[data-tom="claro"] .topo__nav a{color:#5A7286}
 html[data-tom="claro"] .topo__nav a:hover,
 html[data-tom="claro"] .topo__nav a[aria-current="true"]{color:#0E2438}
-html[data-tom="claro"] .topo__zap{border-color:rgba(18,58,95,.22);color:#0071AD}
+html[data-tom="claro"] .topo__menu{border-color:rgba(18,58,95,.22);color:#0E2438;background:rgba(255,255,255,.7)}
+html[data-tom="claro"] .topo--menu{background:var(--breu);border-bottom-color:var(--fio)}
+html[data-tom="claro"] .topo--menu .topo__menu{color:var(--claro);border-color:var(--fio-2);background:transparent}
+html[data-tom="claro"] .topo--menu .naEscura{display:block}
+html[data-tom="claro"] .topo--menu .naClara{display:none}
 html[data-tom="claro"] .topo__marca .naEscura{display:none}
 html[data-tom="claro"] .topo__marca .naClara{display:block}
 
@@ -569,7 +570,7 @@ html[data-tom="claro"] .topo__marca .naClara{display:block}
 }
 
 .obraCard__tag{position:absolute;left:12px;top:12px;z-index:2;margin:0;
-  font-family:var(--f-display);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  font-family:var(--f-display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
   padding:5px 11px;border-radius:999px;color:#fff;
   background:color-mix(in srgb,var(--tomAba) 88%,black);
   box-shadow:0 2px 10px rgba(0,20,45,.3)}
@@ -1000,3 +1001,73 @@ html[data-tom="claro"] .topo__marca .naClara{display:block}
 }
 
 
+
+/* --------------------------------------------------------------------------
+   Revisão de UX de 16/12/2026 (avaliacao-ux/2026-12-16-site-moza)
+   Menu do celular, portas para as landings, barra fixa e ajustes de acesso.
+   -------------------------------------------------------------------------- */
+.mt-3{margin-top:var(--s3)}
+.titulo-curto{margin-top:var(--s3);max-width:16ch;margin-inline:auto}
+
+/* Menu do celular. Fundo chapado: nada de backdrop-filter por cima do cubo. */
+.topo__menu{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;
+  padding:0 16px;border:1px solid var(--fio-2);border-radius:999px;background:rgba(5,7,10,.55);
+  color:var(--claro);font:500 14px/1 var(--f-display);letter-spacing:.04em;cursor:pointer}
+.topo__menu i{position:relative;width:16px;height:10px;display:block}
+.topo__menu i::before,.topo__menu i::after{content:"";position:absolute;left:0;right:0;height:1.5px;
+  background:currentColor;transition:transform var(--medio),top var(--medio)}
+.topo__menu i::before{top:0}.topo__menu i::after{top:8.5px}
+.topo__menu[aria-expanded="true"] i::before{top:4.25px;transform:rotate(45deg)}
+.topo__menu[aria-expanded="true"] i::after{top:4.25px;transform:rotate(-45deg)}
+.menu{background:var(--breu);border-top:1px solid var(--fio);border-bottom:1px solid var(--fio);
+  max-height:calc(100dvh - 64px);overflow:auto}
+.menu .env{display:flex;flex-direction:column;padding-block:var(--s2) var(--s4)}
+.menu a:not(.btn){display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--fio);
+  font-family:var(--f-display);font-weight:300;font-size:1.3rem;color:var(--claro);text-decoration:none}
+.menu__cta{margin-top:var(--s3);justify-content:center}
+.topo--menu{background:var(--breu)}
+.topo--menu .topo__marca{opacity:1}
+
+/* Por onde começar: três portas, sem preço */
+.portas{list-style:none;margin:clamp(var(--s4),5vw,var(--s5)) 0 0;padding:0;display:grid;gap:var(--s3)}
+.portas>*{min-width:0}
+@media (min-width:860px){.portas{grid-template-columns:repeat(3,1fr)}}
+.porta{display:flex;flex-direction:column;gap:12px;padding:var(--s4) var(--s3) var(--s3);
+  border:1px solid rgba(18,58,95,.14);border-top:2px solid var(--ciano);border-radius:14px;background:#F7F9FC;
+  transition:transform var(--medio),box-shadow var(--medio),border-color var(--medio)}
+.porta:hover{transform:translateY(-3px);box-shadow:0 22px 48px -28px rgba(10,35,64,.45);border-color:rgba(18,58,95,.28)}
+.porta__rot{margin:0;font-family:var(--f-display);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#0071AD}
+.porta h3{margin:0;font-family:var(--f-display);font-weight:300;font-size:1.6rem;line-height:1.15;color:#0E2438}
+.porta p:not(.porta__rot){margin:0;color:#3C4854;font-size:17px;line-height:1.55;flex:1}
+.porta__link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;
+  font-weight:600;color:#0071AD;text-decoration:none}
+.porta__link::after{content:"";position:absolute;inset:0;border-radius:14px}
+.porta{position:relative}
+.porta__link:focus-visible{outline:none}
+.porta:focus-within{outline:2px solid #0071AD;outline-offset:3px}
+.porta__link .seta{transition:transform var(--medio)}
+.porta:hover .seta{transform:translateX(4px)}
+
+/* Barra fixa do celular, no molde de apresentacoes/public/assets/lp/lp.css */
+.fixo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;
+  transition:transform var(--medio),opacity var(--medio)}
+.fixo .btn{width:100%;justify-content:center;min-height:50px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.fixo.some{transform:translateY(140%);opacity:0;pointer-events:none}
+@media (min-width:900px){.fixo{display:none}}
+@media (max-width:899px){.rodape{padding-bottom:110px}}
+
+/* Filmes: pausa e estados do "Ver com som" */
+.filme__pausa{position:absolute;right:12px;bottom:12px;z-index:2;min-width:44px;min-height:44px;
+  border:0;border-radius:999px;background:rgba(5,7,10,.66);color:#fff;font:500 13px/1 var(--f-display);
+  padding:0 14px;cursor:pointer}
+.filme[data-tocando] .filme__pausa{display:none}
+.filme__som{min-height:44px}
+.filme__som[disabled]{opacity:.75;cursor:progress}
+.filme__aviso{margin:0;font-size:14px;color:#9B2C2C}
+.filme__aviso:empty{display:none}
+.aba{min-height:44px}
+
+@media (prefers-reduced-motion:reduce){
+  .marca__brasa,.roda.tremendo{animation:none!important}
+  .porta,.porta .seta,.fixo{transition:none}
+}
