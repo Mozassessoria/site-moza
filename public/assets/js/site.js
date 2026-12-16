@@ -467,15 +467,19 @@
       botao.disabled = true; botao.textContent = 'Carregando o filme';
       aviso.textContent = '';
       f.setAttribute('aria-busy', 'true');
-      v.addEventListener('playing', function () {
+      var tocou = function () {
+        v.removeEventListener('error', falhou);
         f.removeAttribute('aria-busy');
         f.setAttribute('data-tocando', '');
-      }, { once: true });
-      v.addEventListener('error', function () {
+      };
+      var falhou = function () {
+        v.removeEventListener('playing', tocou);
         f.removeAttribute('aria-busy'); f.removeAttribute('data-tocando');
         botao.disabled = false; botao.textContent = 'Tentar de novo';
         aviso.textContent = 'O filme não carregou. Confira a conexão e toque de novo.';
-      }, { once: true });
+      };
+      v.addEventListener('playing', tocou, { once: true });
+      v.addEventListener('error', falhou, { once: true });
       v.pause();
       v.innerHTML = '';
       v.src = cheio;
@@ -523,7 +527,12 @@
   var fim = document.querySelector('.chamada');
   if (fixo && 'IntersectionObserver' in window) {
     var vistos = new Set();
-    var pintar = function () { fixo.classList.toggle('some', vistos.size > 0); };
+    var pintar = function () {
+      var some = vistos.size > 0;
+      fixo.classList.toggle('some', some);
+      fixo.inert = some;
+      if (some) fixo.setAttribute('aria-hidden', 'true'); else fixo.removeAttribute('aria-hidden');
+    };
     var olho = new IntersectionObserver(function (itens) {
       itens.forEach(function (e) { if (e.isIntersecting) vistos.add(e.target); else vistos.delete(e.target); });
       pintar();
