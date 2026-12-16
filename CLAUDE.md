@@ -166,6 +166,15 @@ referências que o Kauan vai mandar.
 **Não mexer sem pedido:** o hero, a seção "O centro tem nome" (`#nome`) e "O
 próximo passo" (`.chamada`). Aprovados em 23/10/2026.
 
+**16/12/2026, revisão com as skills `ux-*`** (`../avaliacao-ux/2026-12-16-site-moza/`): o Kauan liberou o
+texto do topo. Hero virou "Marketing e comercial para a sua empresa vender pelo digital." (`.hero__titulo`)
+e a tese "Anúncio funciona quando a base está pronta.". Entrou `#solucoes` ("Por onde começar"), com
+três portas sem preço para vendas., autoconsultoria. e atendimento.mozabr.com.br (`utm_source=site`),
+repetidas no menu e no rodapé. O celular ganhou o botão Menu (painel com fundo chapado, sem
+backdrop-filter) e a barra fixa `.fixo`, que fica `inert` quando some. Cada WhatsApp tem a mensagem
+do seu lugar. Ficou para decidir: ficha de agendamento no próprio site, juntar as seções de metáfora
+e o celular animado das landings.
+
 ## O teto do vetor
 
 A roda já levou três passadas: luz de uma fonte só em `userSpaceOnUse`,
